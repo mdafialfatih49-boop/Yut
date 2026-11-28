@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Extract Mutant Bee
-        run: unzip -q mutant-bee-fabric-1.20.1-source.zip -d mutantbee
+        run: unzip -q mutant-bee-fabric-1.20.1-source-FIXED.zip -d mutantbee
 
       - name: Locate Gradle Project
         shell: bash
@@ -42,7 +42,8 @@ jobs:
         run: gradle build
         working-directory: ${{ env.PROJECT_DIR }}
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload Mutant Bee JAR
+        uses: actions/upload-artifact@v4
         with:
           name: Mutant-Bee-Fabric-1.20.1
           path: ${{ env.PROJECT_DIR }}/build/libs/*.jar
