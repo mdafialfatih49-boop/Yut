@@ -12,17 +12,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extract Mutant Bee
-        run: unzip -q mutant-bee-fabric-1.20.1-source-FIXED.zip -d mutantbee
+      - name: Extract Block-Forged Minotaur source archive
+        shell: bash
+        run: |
+          if [ -f "Block-Forged-Minotaur-Fabric-1.20.1-Source.zip" ]; then
+            unzip -q Block-Forged-Minotaur-Fabric-1.20.1-Source.zip -d block-forged-minotaur
+          fi
 
       - name: Locate Gradle Project
         shell: bash
         run: |
-          PROJECT_DIR=$(find mutantbee -type f \( -name "settings.gradle" -o -name "settings.gradle.kts" \) -printf '%h\n' | head -n 1)
+          PROJECT_DIR=$(find . -path './.git' -prune -o -type f \( -name "settings.gradle" -o -name "settings.gradle.kts" \) -printf '%h\n' | head -n 1)
 
           if [ -z "$PROJECT_DIR" ]; then
             echo "Gradle settings file not found!"
-            find mutantbee -maxdepth 4 -type f
+            find . -maxdepth 5 -type f
             exit 1
           fi
 
@@ -38,12 +42,11 @@ jobs:
         with:
           gradle-version: 8.8
 
-      - name: Build Mutant Bee
+      - name: Build Block-Forged Minotaur
         run: gradle build
         working-directory: ${{ env.PROJECT_DIR }}
 
-      - name: Upload Mutant Bee JAR
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
-          name: Mutant-Bee-Fabric-1.20.1
-          path: ${{ env.PROJECT_DIR }}/build/libs/*.jar
+          name: Block-Forged-Minotaur-Fabric-1.20.1
+          path: ${{ env.PROJECT_DIR }}/build/libs/Block-Forged-Minotaur-Fabric-1.20.1-1.0.0.jar
