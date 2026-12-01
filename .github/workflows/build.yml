@@ -12,17 +12,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extract Block-Forged Minotaur
-        run: unzip -q Block-Forged-Minotaur-Fabric-1.20.1-Source.zip -d block-forged-minotaur
+      - name: Extract Terra Muscle
+        run: unzip -q Terra-Muscle-Block-Titans-Source.zip -d terra-muscle
 
       - name: Locate Gradle Project
         shell: bash
         run: |
-          PROJECT_DIR=$(find block-forged-minotaur -type f \( -name "settings.gradle" -o -name "settings.gradle.kts" \) -printf '%h\n' | head -n 1)
+          PROJECT_DIR=$(find terra-muscle -type f \( -name "settings.gradle" -o -name "settings.gradle.kts" \) -printf '%h\n' | head -n 1)
 
           if [ -z "$PROJECT_DIR" ]; then
             echo "Gradle settings file not found!"
-            find block-forged-minotaur -maxdepth 5 -type f
+            find terra-muscle -maxdepth 4 -type f
             exit 1
           fi
 
@@ -38,12 +38,11 @@ jobs:
         with:
           gradle-version: 8.8
 
-      - name: Build Block-Forged Minotaur
+      - name: Build Terra Muscle
         run: gradle build
         working-directory: ${{ env.PROJECT_DIR }}
 
-      - name: Upload Block-Forged Minotaur
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
-          name: Block-Forged-Minotaur-Fabric-1.20.1
+          name: Terra-Muscle-Block-Titans
           path: ${{ env.PROJECT_DIR }}/build/libs/*.jar
